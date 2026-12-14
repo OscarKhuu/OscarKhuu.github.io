@@ -200,3 +200,15 @@ footer.site {
   nav .links a { margin-left: 14px; }
   .button.secondary { margin-left: 0; margin-top: 8px; }
 }
+
+/* ---------- Single-page extras ---------- */
+html { scroll-behavior: smooth; }
+
+section, #top { scroll-margin-top: 20px; }
+
+ol.steps {
+  padding-left: 22px;
+  margin: 0;
+}
+
+ol.steps li { margin-bottom: 12px; }
