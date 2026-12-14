@@ -316,8 +316,8 @@ ul.checks li strong { color: var(--text); }
 .intro .lead { margin: 0; }
 
 .headshot {
-  width: 130px;
-  height: 130px;
+  width: 120px;
+  height: 150px;
   border-radius: var(--radius);
   object-fit: cover;
   flex-shrink: 0;
@@ -327,5 +327,5 @@ ul.checks li strong { color: var(--text); }
 
 @media (max-width: 600px) {
   .intro { flex-direction: column; align-items: flex-start; }
-  .headshot { width: 96px; height: 96px; }
+  .headshot { width: 96px; height: 120px; }
 }
