@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oscar Khuu</title>
+  <meta name="description" content="Oscar Khuu: maths, computer science and tutoring.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a class="logo" href="index.html">Oscar Khuu</a>
+      <div class="links">
+        <a href="index.html">Home</a>
+        <a href="tutoring.html">Tutoring</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <header class="hero">
+      <h1>Hi, I'm Oscar.</h1>
+      <!-- EDIT: one or two sentences about you -->
+      <p>I'm interested in maths and computer science. I'm currently on a gap year, building projects and tutoring maths and physics.</p>
+      <a class="button" href="tutoring.html">Maths tutoring</a>
+    </header>
+
+    <section>
+      <h2>About me</h2>
+      <!-- EDIT: write a short paragraph in your own words -->
+      <p>
+        I studied A-level Maths, Further Maths and Physics. I enjoy problem solving,
+        and I'm learning to build things for the web.
+        <!-- EDIT: add the areas of maths or CS you enjoy most -->
+      </p>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="grid">
+        <!-- EDIT: replace these as you build real projects -->
+        <div class="card">
+          <h3>This website</h3>
+          <p>Built from scratch with HTML and CSS, hosted on GitHub Pages.</p>
+        </div>
+        <div class="card">
+          <h3>Coming soon</h3>
+          <p>An interactive maths visualisation built with JavaScript.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="site">
+    <div class="container">
+      &copy; <span id="year"></span> Oscar Khuu
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
