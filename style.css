@@ -300,19 +300,10 @@ ul.checks {
 }
 
 ul.checks li {
-  position: relative;
-  padding-left: 30px;
   color: var(--muted);
 }
 
-ul.checks li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--accent);
-  font-weight: 700;
-}
+ul.checks li strong { color: var(--text); }
 
 /* ---------- Headshot ---------- */
 .intro {
@@ -325,9 +316,9 @@ ul.checks li::before {
 .intro .lead { margin: 0; }
 
 .headshot {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
+  width: 130px;
+  height: 130px;
+  border-radius: var(--radius);
   object-fit: cover;
   flex-shrink: 0;
   border: 3px solid var(--card);
