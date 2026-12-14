@@ -287,3 +287,29 @@ details p {
 /* ---------- Tighter cards ---------- */
 .card p { font-size: 0.97rem; }
 #why .card h3 { color: var(--accent); }
+
+/* ---------- Why learn with me ---------- */
+.lead { margin: 0 0 18px; font-size: 1.05rem; }
+
+ul.checks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+ul.checks li {
+  position: relative;
+  padding-left: 30px;
+  color: var(--muted);
+}
+
+ul.checks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
