@@ -109,7 +109,7 @@ section h2 {
 /* ---------- Cards ---------- */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
@@ -280,6 +280,10 @@ details p {
 .form-success h3 { margin: 0 0 6px; }
 .form-success p { margin: 0; }
 
-@media (max-width: 520px) {
-  .stats { grid-template-columns: 1fr; }
+@media (max-width: 600px) {
+  .stats, .grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Tighter cards ---------- */
+.card p { font-size: 0.97rem; }
+#why .card h3 { color: var(--accent); }
