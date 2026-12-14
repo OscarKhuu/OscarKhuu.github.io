@@ -212,3 +212,74 @@ ol.steps {
 }
 
 ol.steps li { margin-bottom: 12px; }
+
+/* ---------- Stats strip ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-big {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- Paragraph spacing in cards and about ---------- */
+#about p { margin: 0 0 12px; }
+#pricing .card p + p { margin-top: 8px; font-size: 0.95rem; }
+
+/* ---------- FAQ ---------- */
+details {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 10px;
+}
+
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details p {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+/* ---------- Form states ---------- */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.button:disabled { opacity: 0.6; cursor: wait; }
+
+.form-error { color: #b42318; margin: 0; }
+
+.form-success {
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+
+.form-success h3 { margin: 0 0 6px; }
+.form-success p { margin: 0; }
+
+@media (max-width: 520px) {
+  .stats { grid-template-columns: 1fr; }
+}
