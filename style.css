@@ -344,7 +344,7 @@ ul.checks li strong { color: var(--text); }
   color: var(--text);
 }
 
-.lead-2 { margin: 0 0 20px; }
+.lead-2 { margin: 0 0 20px; font-size: 1.05rem; }
 
 /* ---------- Dark mode (used when the phone or computer is set to dark) ---------- */
 @media (prefers-color-scheme: dark) {
