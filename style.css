@@ -333,6 +333,19 @@ ul.checks li strong { color: var(--text); }
   .headshot { width: 96px; height: 120px; }
 }
 
+/* ---------- Hook line ---------- */
+.hook {
+  margin: 0 0 12px;
+  padding-left: 16px;
+  border-left: 4px solid var(--accent);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.lead-2 { margin: 0 0 20px; }
+
 /* ---------- Dark mode (used when the phone or computer is set to dark) ---------- */
 @media (prefers-color-scheme: dark) {
   :root {
