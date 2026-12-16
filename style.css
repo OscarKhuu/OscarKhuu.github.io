@@ -361,3 +361,8 @@ ul.checks li strong { color: var(--text); }
   }
   .headshot { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); }
 }
+
+/* ---------- Merged sections ---------- */
+#why .intro { margin-bottom: 20px; }
+#pricing { margin-top: 16px; }
+.how-line { margin: 0 0 12px; }
