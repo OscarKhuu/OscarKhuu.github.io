@@ -366,3 +366,9 @@ ul.checks li strong { color: var(--text); }
 #why .intro { margin-bottom: 20px; }
 #pricing { margin-top: 16px; }
 .how-line { margin: 0 0 12px; }
+
+/* ---------- Price list ---------- */
+.price-list { list-style: none; padding: 0; margin: 4px 0 14px; }
+.price-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.price-list li:last-child { border-bottom: 0; }
+.price-list strong { font-size: 1.15rem; color: var(--text); }
