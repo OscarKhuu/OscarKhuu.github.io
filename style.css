@@ -371,11 +371,3 @@ ul.checks li strong { color: var(--text); }
 .price-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
 .price-list li:last-child { border-bottom: 0; }
 .price-list strong { font-size: 1.15rem; color: var(--text); }
-
-/* ---------- Compact results row on phones ---------- */
-@media (max-width: 600px) {
-  .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 24px; }
-  .stat { padding: 10px 8px; text-align: center; align-items: center; }
-  .stat-big { font-size: 1rem; }
-  .stat-label { font-size: 0.72rem; line-height: 1.25; }
-}
