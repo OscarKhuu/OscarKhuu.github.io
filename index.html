@@ -16,7 +16,10 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap">
+  <link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 
@@ -37,7 +40,7 @@
         <img class="avatar" src="oscar.jpg?v=4" alt="Oscar Khuu" width="72" height="90">
         <span><strong>Oscar Khuu</strong> · Online maths tutor</span>
       </div>
-      <h1>Learn maths from someone who's just aced it.</h1>
+      <h1>Learn maths from someone who's just <em>aced it.</em></h1>
       <p class="sub">One-to-one online tutoring for GCSE Maths, A-level Maths, Further Maths and TMUA. Understand it properly, then turn it into marks.</p>
       <a class="button" href="#contact">Book a free intro call</a>
       <ul class="facts">
@@ -54,6 +57,7 @@
     </header>
 
     <section id="why">
+      <p class="label">About</p>
       <h2>Why learn with me</h2>
       <p class="lead">
         I'm Oscar, on a gap year before my maths degree. I got 95% in A-level Further Maths without a tutor,
@@ -65,6 +69,7 @@
     </section>
 
     <section id="subjects">
+      <p class="label">Subjects &amp; prices</p>
       <h2>What I teach</h2>
       <div class="card" id="pricing">
         <ul class="price-list">
@@ -92,30 +97,34 @@
     </section>
 
     <section id="faq">
+      <p class="label">FAQ</p>
       <h2>Questions</h2>
-      <details>
-        <summary>Are online lessons safe?</summary>
-        <p>For students under 18, I message through a WhatsApp group with you and your child, so you can see everything. I don't message students privately, and I never record lessons.</p>
-      </details>
-      <details>
-        <summary>What do I need for online lessons?</summary>
-        <p>A laptop or tablet with a camera and a stable internet connection. A tablet with a stylus (like an iPad and Apple Pencil) is ideal, so we can both write on a shared online whiteboard, but pen and paper works fine too.</p>
-      </details>
-      <details>
-        <summary>How long are lessons?</summary>
-        <p>An hour as standard. If you'd prefer longer sessions, I'm happy to do up to two hours.</p>
-      </details>
-      <details>
-        <summary>What if we need to cancel a lesson?</summary>
-        <p>No problem. Just let me know as soon as you can and we'll find another time that works.</p>
-      </details>
-      <details>
-        <summary>How do payments work?</summary>
-        <p>By bank transfer before each lesson.</p>
-      </details>
+      <div class="card faq-list">
+        <div class="faq-item">
+          <h3>Are online lessons safe?</h3>
+          <p>For students under 18, I message through a WhatsApp group with you and your child, so you can see everything. I don't message students privately, and I never record lessons.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What do I need for online lessons?</h3>
+          <p>A laptop or tablet with a camera and a stable internet connection. A tablet with a stylus (like an iPad and Apple Pencil) is ideal, so we can both write on a shared online whiteboard, but pen and paper works fine too.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How long are lessons?</h3>
+          <p>An hour as standard. If you'd prefer longer sessions, I'm happy to do up to two hours.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What if we need to cancel a lesson?</h3>
+          <p>No problem. Just let me know as soon as you can and we'll find another time that works.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do payments work?</h3>
+          <p>By bank transfer before each lesson.</p>
+        </div>
+      </div>
     </section>
 
     <section id="contact">
+      <p class="label">Get started</p>
       <h2>Book your free intro call</h2>
       <ol class="steps">
         <li><span><strong>Free 15-minute call</strong> on Google Meet</span></li>

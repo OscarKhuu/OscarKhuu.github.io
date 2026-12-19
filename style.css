@@ -294,24 +294,19 @@ blockquote footer {
   color: var(--text);
 }
 
-/* ---------- FAQ ---------- */
-details {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 18px;
-  margin-bottom: 10px;
+/* ---------- FAQ (all answers shown) ---------- */
+.faq-list { padding: 4px 20px; }
+
+.faq-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
 }
 
-summary {
-  font-weight: 600;
-  cursor: pointer;
-}
+.faq-item:last-child { border-bottom: 0; }
 
-details p {
-  margin: 10px 0 0;
-  color: var(--muted);
-}
+.faq-list .faq-item h3 { margin: 0 0 4px; font-size: 1rem; }
+
+.faq-list .faq-item p { margin: 0; color: var(--muted); font-size: 0.97rem; }
 
 /* ---------- How it works steps ---------- */
 ol.steps {
@@ -465,9 +460,6 @@ nav.scrolled { box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08); }
 .stat { transition: transform 0.25s ease, border-color 0.25s ease; }
 .stat:hover { transform: translateY(-2px); border-color: var(--accent); }
 
-details { transition: border-color 0.2s ease; }
-details:hover { border-color: var(--accent); }
-
 input, select, textarea { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
 input:focus, select:focus, textarea:focus {
   outline: none;
@@ -483,6 +475,52 @@ input:focus, select:focus, textarea:focus {
   .button:hover, .stat:hover { transform: none; }
 }
 
+/* ---------- Typography and colour refresh ---------- */
+:root { --hero-tint: #e6eefc; --band: #f1f4fa; }
+
+body {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(180deg, var(--hero-tint) 0, var(--bg) 640px) no-repeat, var(--bg);
+}
+
+nav .logo, header.hero h1, section h2, .stat-big {
+  font-family: "DM Serif Display", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+nav .logo { font-size: 1.25rem; }
+
+header.hero h1 { font-size: 2.9rem; line-height: 1.12; letter-spacing: -0.01em; }
+header.hero h1 em { font-style: italic; color: var(--accent); }
+
+section h2 { font-size: 2rem; line-height: 1.2; }
+
+.label {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.button { border-radius: 999px; font-family: inherit; }
+
+.stat-big { font-size: 1.75rem; line-height: 1.2; }
+
+#contact {
+  background: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+  margin-top: 26px;
+  padding: 48px 0;
+}
+
+@media (max-width: 600px) {
+  header.hero h1 { font-size: 2.25rem; }
+  section h2 { font-size: 1.7rem; }
+}
+
 /* ---------- Dark mode (used when the phone or computer is set to dark) ---------- */
 @media (prefers-color-scheme: dark) {
   :root {
@@ -496,6 +534,8 @@ input:focus, select:focus, textarea:focus {
     --btn: #3563de;
     --error: #f08a7e;
     --nav-bg: rgba(29, 32, 38, 0.88);
+    --hero-tint: #18213a;
+    --band: #1a1d23;
   }
   .avatar { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
   nav.scrolled { box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
