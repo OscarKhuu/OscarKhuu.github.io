@@ -98,11 +98,11 @@ header.hero {
 .eyebrow strong { color: var(--text); }
 
 .avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
+  width: 72px;
+  height: 90px;
+  border-radius: 10px;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 20%;
   flex-shrink: 0;
   border: 2px solid var(--card);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
@@ -289,7 +289,10 @@ ol.steps {
   padding: 0;
   margin: 0 0 20px;
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  font-size: 0.95rem;
+  line-height: 1.45;
 }
 
 ol.steps li {
@@ -315,7 +318,7 @@ ol.steps li::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 1px;
+  margin-top: -2px;
 }
 
 /* ---------- Form ---------- */
@@ -323,6 +326,10 @@ form {
   display: grid;
   gap: 14px;
 }
+
+form.card { padding: 22px; }
+
+form .small { margin: 0; }
 
 .form-row {
   display: grid;
@@ -354,7 +361,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
 
 input, select { min-height: 48px; }
 
-textarea { min-height: 120px; resize: vertical; }
+textarea { min-height: 96px; resize: vertical; }
 
 .small {
   font-size: 0.85rem;
@@ -384,7 +391,9 @@ footer.site {
 
 /* ---------- Phones ---------- */
 @media (max-width: 600px) {
-  .stats, .grid, .form-row { grid-template-columns: 1fr; }
+  .stats, .grid, .form-row, ol.steps { grid-template-columns: 1fr; }
+  ol.steps { gap: 10px; }
+  form.card { padding: 18px; }
   header.hero { padding-top: 36px; }
   header.hero h1 { font-size: 1.9rem; }
   nav .links { gap: 14px; }
