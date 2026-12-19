@@ -242,18 +242,20 @@ ul.checks li strong { color: var(--text); }
 }
 
 /* ---------- Subjects and prices (one list) ---------- */
-.price-list { list-style: none; padding: 0; margin: 0 0 14px; }
+.price-list { list-style: none; padding: 0; margin: 0 0 8px; }
 
 .price-list li {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 16px;
   padding: 12px 0;
   border-bottom: 1px solid var(--border);
 }
 
 .price-list li:first-child { padding-top: 0; }
+
+.price-list li:last-child { border-bottom: 0; }
 
 .price-list .subject {
   display: block;
