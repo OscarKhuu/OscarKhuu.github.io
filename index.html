@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap">
-  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="style.css?v=28">
 </head>
 <body>
 
@@ -67,8 +67,12 @@
         relaxed, so you can ask anything, however basic it feels.
       </p>
       <figure class="board">
-        <img src="whiteboard.png?v=1" alt="Oscar's handwritten working for a TMUA question: substituting u = 3^x to solve 9^x minus 3^(x+2) plus 18 equals 0, giving log base 3 of 18" width="994" height="673" loading="lazy">
-        <figcaption>My working on a TMUA question: spot the substitution, factorise, then combine the logs.</figcaption>
+        <button type="button" class="board-flip" aria-pressed="false">
+          <img class="board-q" src="question.png?v=1" alt="TMUA question: what is the sum of the real solutions of 9 to the x, minus 3 to the x plus 2, plus 18, equals 0? Options: A 2, B 3, C log base 3 of 6, D 9, E log base 3 of 18." width="994" height="673" loading="lazy">
+          <img class="board-w" src="whiteboard.png?v=1" alt="Oscar's handwritten working: let u = 3 to the x, so u squared minus 9u plus 18 = 0, giving u = 6 or 3, so x = log base 3 of 6 or 1, and the sum is log base 3 of 18, answer E." width="994" height="673" loading="lazy">
+          <span class="board-hint">Tap to see my working</span>
+        </button>
+        <figcaption>From a lesson: a TMUA question I use to practise logs. Have a go first, then tap to see the working.</figcaption>
       </figure>
     </section>
 
@@ -78,11 +82,11 @@
       <div class="reviews">
         <figure class="card review">
           <blockquote>Over the course of just a few weeks my daughter's understanding of trigonometry and statistics has increased hugely. Oscar explained things in a way which matched a student's thought process.</blockquote>
-          <figcaption><span class="initials">Y13</span><span><strong>Parent of a Year 13 student</strong><span class="meta">December 2026</span></span></figcaption>
+          <figcaption><span class="initials">RH</span><span><strong>Richard H.</strong><span class="meta">Parent of a Year 13 student · December 2026</span></span></figcaption>
         </figure>
         <figure class="card review">
           <blockquote>Oscar was always so enthusiastic to teach my son, who clearly felt much more ready to tackle his math resits after him. I wholeheartedly recommend him to anyone unsure.</blockquote>
-          <figcaption><span class="initials">Y12</span><span><strong>Parent of a Year 12 student</strong><span class="meta">GCSE Maths resit · November 2026</span></span></figcaption>
+          <figcaption><span class="initials">ST</span><span><strong>Sarah T.</strong><span class="meta">Parent of a Year 12 student (GCSE resit) · November 2026</span></span></figcaption>
         </figure>
       </div>
     </section>
@@ -238,6 +242,16 @@
         var siblings = Array.prototype.indexOf.call(el.parentNode.children, el);
         el.style.transitionDelay = Math.min(siblings * 60, 300) + "ms";
         io.observe(el);
+      });
+    }
+
+    // Tap the TMUA question to reveal (or hide) the working
+    var board = document.querySelector(".board-flip");
+    if (board) {
+      board.addEventListener("click", function () {
+        var on = board.classList.toggle("revealed");
+        board.setAttribute("aria-pressed", on ? "true" : "false");
+        board.querySelector(".board-hint").textContent = on ? "Tap to hide the working" : "Tap to see my working";
       });
     }
 
