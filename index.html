@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="darkreader-lock">
   <title>Maths Tutoring | Oscar Khuu</title>
-  <meta name="description" content="Online GCSE Maths, A-level Maths, Further Maths and TMUA tutoring from Oscar Khuu: A* Further Maths (95%), A* Maths (91%), TMUA top 10%. Free intro call.">
+  <meta name="description" content="Online GCSE Maths, A-level Maths, Further Maths and TMUA tutoring from Oscar Khuu, based in Windsor: A* Further Maths (95%), A* Maths (91%), TMUA top 10%. Free intro call.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://oscarkhuu.github.io/">
   <meta property="og:title" content="Maths Tutoring | Oscar Khuu">
@@ -15,22 +15,36 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 
   <nav>
     <div class="container">
       <a class="logo" href="#top">Oscar Khuu</a>
+      <div class="links">
+        <a class="text-link" href="#pricing">Prices</a>
+        <a class="button small-btn" href="#contact">Book a call</a>
+      </div>
     </div>
   </nav>
 
   <div class="container" id="top">
 
     <header class="hero">
+      <div class="eyebrow">
+        <img class="avatar" src="oscar.jpg?v=4" alt="Oscar Khuu" width="64" height="64">
+        <span><strong>Oscar Khuu</strong> · Online maths tutor, based in Windsor</span>
+      </div>
       <h1>Learn maths from someone who's just aced it.</h1>
-      <p>One-to-one online tutoring for GCSE Maths, A-level Maths, Further Maths and TMUA. Understand it properly, then turn it into marks.</p>
+      <p class="sub">One-to-one online tutoring for GCSE Maths, A-level Maths, Further Maths and TMUA. Understand it properly, then turn it into marks.</p>
       <a class="button" href="#contact">Book a free intro call</a>
+      <ul class="facts">
+        <li>From £30 an hour</li>
+        <li>Pay per lesson</li>
+        <li>Free 15-minute intro call</li>
+      </ul>
 
       <div class="stats">
         <div class="stat"><span class="stat-big">A* · 95%</span><span class="stat-label">A-level Further Maths</span></div>
@@ -41,21 +55,18 @@
 
     <section id="why">
       <h2>Why learn with me</h2>
-      <div class="intro">
-        <img class="headshot" src="oscar.jpg?v=4" alt="Oscar Khuu" width="120" height="150">
       <p class="lead">
         I'm Oscar, on a gap year before my maths degree. I got 95% in A-level Further Maths without a tutor,
         so I had to work out the hard way what actually earns marks. Now I teach you the how and the why,
         so you get the marks you need without the trial and error. Lessons stay relaxed enough that you
         can ask anything, however basic it feels.
       </p>
-      </div>
       <ul class="checks">
         <li><strong>Understand it:</strong> we find the topics costing you the most marks and work through examples together until they click.</li>
         <li><strong>Turn it into marks:</strong> you learn to cut out careless mistakes and write exactly what examiners give marks for.</li>
         <li><strong>I sat these exams in 2026,</strong> so I know the current papers and mark schemes inside out.</li>
       </ul>
-        </section>
+    </section>
 
     <section id="subjects">
       <h2>What I teach</h2>
@@ -115,23 +126,42 @@
 
     <section id="contact">
       <h2>Book your free intro call</h2>
-      <p class="how-line"><strong>How it works:</strong> a free 15-minute call on Google Meet, a plan for the topics costing you the most marks, then weekly lessons with a shared whiteboard.</p>
+      <ol class="steps">
+        <li><span><strong>Free 15-minute call on Google Meet.</strong> Tell me what's hard and what result you're aiming for.</span></li>
+        <li><span><strong>A plan</strong> for the topics costing you the most marks.</span></li>
+        <li><span><strong>Weekly lessons</strong> on Google Meet with a shared whiteboard.</span></li>
+      </ol>
       <p>Send a quick message and I'll reply within 24 hours with a time and a Google Meet link.</p>
 
       <form id="contact-form" action="https://formspree.io/f/xnpvvdyv" method="POST">
         <input type="hidden" name="_subject" value="New tutoring enquiry">
         <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div>
-          <label for="name">Your name</label>
-          <input type="text" id="name" name="name" required>
+          <label for="who">I'm a</label>
+          <select id="who" name="who" required>
+            <option value="" disabled selected>Choose one</option>
+            <option>Parent</option>
+            <option>Student</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
         </div>
         <div>
-          <label for="email">Your email</label>
-          <input type="email" id="email" name="email" required>
+          <label for="phone">WhatsApp or phone <span class="opt">(optional, if you'd rather I message you)</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel">
         </div>
         <div>
           <label for="level">Subject and level</label>
-          <select id="level" name="level">
+          <select id="level" name="level" required>
+            <option value="" disabled selected>Choose one</option>
             <option>GCSE Maths</option>
             <option>A-level Maths</option>
             <option>A-level Further Maths</option>
@@ -140,8 +170,12 @@
           </select>
         </div>
         <div>
-          <label for="message">Message (optional)</label>
+          <label for="message">Message <span class="opt">(optional)</span></label>
           <textarea id="message" name="message" placeholder="Year group, exam board, what you'd like help with, and when you're free."></textarea>
+        </div>
+        <div>
+          <label for="source">How did you find me? <span class="opt">(optional)</span></label>
+          <input type="text" id="source" name="source" placeholder="e.g. a Facebook group, Google, a friend">
         </div>
         <p class="small">I'll only use your details to reply to your enquiry, and I'll delete them if we don't go ahead with lessons.</p>
         <button class="button" type="submit" id="send">Book my free call</button>
