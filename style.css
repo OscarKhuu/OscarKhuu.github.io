@@ -241,14 +241,39 @@ ul.checks li strong { color: var(--text); }
   font-size: 0.97rem;
 }
 
-/* ---------- Prices ---------- */
-#pricing { margin-top: 16px; }
-#pricing .card p + p { margin-top: 8px; font-size: 0.95rem; }
+/* ---------- Prices (shown on each subject card) ---------- */
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
 
-.price-list { list-style: none; padding: 0; margin: 4px 0 14px; }
-.price-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-.price-list li:last-child { border-bottom: 0; }
-.price-list strong { font-size: 1.15rem; color: var(--text); }
+.card-head h3 { margin: 0; }
+
+.rate {
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.rate strong {
+  color: var(--accent);
+  font-size: 1.15rem;
+}
+
+.price-note {
+  margin: 16px 0 6px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.guarantee {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
 
 /* ---------- Reviews (kept ready for when reviews go back on) ---------- */
 blockquote {
