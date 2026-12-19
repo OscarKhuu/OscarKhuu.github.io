@@ -16,6 +16,9 @@
 
 * { box-sizing: border-box; }
 
+/* Make sure anything marked hidden really hides (forms are display: grid otherwise) */
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; }
 
 body {

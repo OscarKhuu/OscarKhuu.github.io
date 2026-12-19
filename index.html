@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 
@@ -230,6 +230,7 @@
         form.reset();
         form.hidden = true;
         successMsg.hidden = false;
+        successMsg.scrollIntoView({ behavior: "smooth", block: "center" });
       } catch (err) {
         errorMsg.hidden = false;
         sendBtn.disabled = false;
