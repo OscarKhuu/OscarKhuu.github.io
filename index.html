@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 
@@ -192,6 +192,32 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Gentle fade-in as each section scrolls into view
+    document.documentElement.classList.add("js");
+    var revealEls = document.querySelectorAll("section > *");
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+      revealEls.forEach(function (el, i) {
+        el.classList.add("reveal");
+        var siblings = Array.prototype.indexOf.call(el.parentNode.children, el);
+        el.style.transitionDelay = Math.min(siblings * 60, 300) + "ms";
+        io.observe(el);
+      });
+    }
+
+    // Soft shadow on the top bar once the page is scrolled
+    var navBar = document.querySelector("nav");
+    function navShadow() { navBar.classList.toggle("scrolled", window.scrollY > 4); }
+    window.addEventListener("scroll", navShadow, { passive: true });
+    navShadow();
 
     // Email is assembled here so simple spam bots can't scrape it from the page source
     var addr = ["oscar.khuu.tutoring", "gmail.com"].join("@");

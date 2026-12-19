@@ -434,6 +434,55 @@ footer.site {
   nav .links a.text-link { display: none; }
 }
 
+/* ---------- Motion (subtle; switched off for people who prefer reduced motion) ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+header.hero > * { animation: rise 0.6s ease both; }
+header.hero > :nth-child(2) { animation-delay: 0.08s; }
+header.hero > :nth-child(3) { animation-delay: 0.16s; }
+header.hero > :nth-child(4) { animation-delay: 0.24s; }
+header.hero > :nth-child(5) { animation-delay: 0.3s; }
+header.hero > :nth-child(6) { animation-delay: 0.38s; }
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.js .reveal.visible { opacity: 1; transform: none; }
+
+nav { transition: box-shadow 0.25s ease; }
+nav.scrolled { box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08); }
+
+.button { transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease; }
+.button:hover { opacity: 1; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(47, 91, 211, 0.3); }
+.button:active { transform: none; box-shadow: none; }
+
+.stat { transition: transform 0.25s ease, border-color 0.25s ease; }
+.stat:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+details { transition: border-color 0.2s ease; }
+details:hover { border-color: var(--accent); }
+
+input, select, textarea { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  header.hero > * { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .button, .stat { transition: none; }
+  .button:hover, .stat:hover { transform: none; }
+}
+
 /* ---------- Dark mode (used when the phone or computer is set to dark) ---------- */
 @media (prefers-color-scheme: dark) {
   :root {
@@ -449,4 +498,6 @@ footer.site {
     --nav-bg: rgba(29, 32, 38, 0.88);
   }
   .avatar { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+  nav.scrolled { box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
+  .button:hover { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45); }
 }
