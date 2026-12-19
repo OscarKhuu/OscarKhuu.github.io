@@ -83,7 +83,7 @@ section, #top, #pricing { scroll-margin-top: 76px; }
 
 /* ---------- Hero ---------- */
 header.hero {
-  padding: 56px 0 40px;
+  padding: 56px 0 26px;
 }
 
 .eyebrow {
@@ -144,7 +144,7 @@ header.hero p.sub {
 
 /* ---------- Sections ---------- */
 section {
-  padding: 40px 0;
+  padding: 26px 0;
 }
 
 section h2 {
