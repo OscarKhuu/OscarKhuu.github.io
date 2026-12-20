@@ -679,3 +679,30 @@ section h2 { font-size: 2rem; line-height: 1.2; }
   nav.scrolled { box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
   .button:hover { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45); }
 }
+
+/* ---------- Colour balance: cards stand out from the page in both modes ---------- */
+:root {
+  --bg: #f4f2ed;
+  --border: #dcd8cf;
+  --hero-tint: #e2eafb;
+  --band: #eaedf4;
+}
+.card, .stat { box-shadow: 0 1px 3px rgba(20, 30, 60, 0.06); }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1f25;
+    --text: #e4e2dd;
+    --muted: #a2a8b1;
+    --card: #262a32;
+    --border: #3a3f49;
+    --accent-soft: #27324e;
+    --nav-bg: rgba(38, 42, 50, 0.88);
+    --hero-tint: #222c48;
+    --band: #22262d;
+  }
+  .card, .stat { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+  /* Whiteboard follows dark mode the way Excalidraw's own dark theme does */
+  .board-flip { background: var(--card); }
+  .board-flip img { filter: invert(0.86) hue-rotate(180deg); }
+}
