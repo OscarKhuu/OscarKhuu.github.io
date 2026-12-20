@@ -702,7 +702,4 @@ section h2 { font-size: 2rem; line-height: 1.2; }
     --band: #22262d;
   }
   .card, .stat { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
-  /* Whiteboard follows dark mode the way Excalidraw's own dark theme does */
-  .board-flip { background: var(--card); }
-  .board-flip img { filter: invert(0.86) hue-rotate(180deg); }
 }
