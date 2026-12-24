@@ -557,11 +557,12 @@ section h2 { font-size: 2rem; line-height: 1.2; }
 }
 
 .board-pic { position: relative; background: #fff; cursor: pointer; }
+.board-pic { padding: 12px 10px; }
 .board-pic img { display: block; width: 100%; height: auto; }
-.board-pic[data-ex="gcse"] { padding: 14px max(6px, calc(50% - 309px)); }
-.board-pic .stack { position: relative; }
-.board-pic .hole { position: absolute; background: #fff; }
-.board-pic .ink { position: absolute; inset: 0; transition: clip-path 0.7s ease-in-out; }
+.board-pic .stack { position: relative; max-width: 620px; margin: 0 auto; }
+.board-pic .print, .board-pic .ink { position: absolute; background-repeat: no-repeat; }
+.board-pic .ink { mix-blend-mode: multiply; clip-path: inset(0 100% 0 0); transition: clip-path 0.7s ease-in-out; }
+.board-pic .ink.on { clip-path: inset(0); }
 
 .board-next {
   display: block;

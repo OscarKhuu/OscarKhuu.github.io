@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap">
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
 </head>
 <body>
 
@@ -230,18 +230,21 @@
       });
     }
 
-    // Worked examples: each box is [left, top, right, bottom] in image pixels
+    // Worked examples: each piece is [left, top, right, bottom] cut from the image, then where it goes [x, y, scale] if it moves
     var boards = {
-      gcse: { size: [618, 775], steps: [
-        ["Name the sides", "Call the sides {x|x} and {y|y}. The area is {xy|xy}, so that's what we're looking for. We don't need {x|x} and {y|y} separately yet.", [300, 85, 340, 116], [189, 147, 215, 171], [315, 197, 480, 235.5], [480, 197, 520, 240.5]],
-        ["Use the perimeter", "Two of each side add up to 20 cm. Halve everything to keep the numbers small.", [122, 262, 308, 333]],
-        ["Use the diagonal", "The diagonal cuts the rectangle into two right-angled triangles, so Pythagoras gives {x^2+y^2=8^2|x\u00b2 + y\u00b2 = 8\u00b2}.", [366, 235.5, 480, 280], [480, 240.5, 556, 280]],
-        ["Make {xy|xy} appear", "We know {x+y=10|x + y = 10}, so square both sides. That brings in {xy|xy}, which is what we want. The usual slip is forgetting the {2xy|2xy}.", [155, 334, 402, 381]],
-        ["Subtract to get the area", "Take {x^2+y^2=64|x\u00b2 + y\u00b2 = 64} away from the last line and {2xy=36|2xy = 36} is left. Halve it, and the area is {18\\text{ cm}^2|18 cm\u00b2}.", [436, 290, 608, 381], [352, 398, 398, 435], [510, 383, 585, 442]],
-        ["Part (b): get down to one letter", "From part (a), {x=\\frac{18}{y}|x = 18/y}. Put that into {x+y=10|x + y = 10}, then multiply through by {y|y}. Now it's a quadratic.", [128, 546, 352, 646]],
-        ["Keep it exact", "\u201cExact\u201d means no rounding, so complete the square. The two answers are the two sides, and the longer one is {5+\\sqrt{7}\\text{ cm}|5 + \u221a7 cm}.", [110, 647, 284, 771], [336, 656, 420, 693], [494, 657, 556, 720]]
+      gcse: { from: [618, 775], size: [652, 484], print: [
+        [0, 0, 300, 147, 0, 8], [350, 78, 450, 112, 338, 86], [0, 170.5, 314.5, 208, 0, 179], [0, 226, 300, 246, 0, 228],
+        [295, 434.5, 447, 439, 145, 298.5], [455, 422, 490, 463, 305, 286], [0, 484, 415, 524, 0, 345], [295, 692.5, 450, 697, 145, 434.5], [460, 682, 490, 722, 310, 424]
+      ], steps: [
+        ["Name the sides", "Call the sides {x|x} and {y|y}. The area is {xy|xy}, so that's what we're looking for. We don't need {x|x} and {y|y} separately yet.", [300, 85, 340, 116, 300, 93], [189, 147, 215, 171, 189, 155], [315, 197, 480, 235.5, 448, 10, 0.82], [480, 197, 520, 240.5, 583.3, 10, 0.82]],
+        ["Use the perimeter", "Two of each side add up to 20 cm. Halve everything to keep the numbers small.", [122, 262, 308, 333, 448, 53, 0.82]],
+        ["Use the diagonal", "The diagonal cuts the rectangle into two right-angled triangles, so Pythagoras gives {x^2+y^2=8^2|x\u00b2 + y\u00b2 = 8\u00b2}.", [366, 235.5, 480, 280, 448, 118, 0.82], [480, 240.5, 556, 280, 541.5, 122.1, 0.82]],
+        ["Make {xy|xy} appear", "We know {x+y=10|x + y = 10}, so square both sides. That brings in {xy|xy}, which is what we want. The usual slip is forgetting the {2xy|2xy}.", [155, 334, 402, 381, 448, 161, 0.82]],
+        ["Subtract to get the area", "Take {x^2+y^2=64|x\u00b2 + y\u00b2 = 64} away from the last line and {2xy=36|2xy = 36} is left. Halve it, and the area is {18\\text{ cm}^2|18 cm\u00b2}.", [436, 290, 608, 381, 448, 206, 0.82], [352, 398, 398, 434.5, 202, 262], [510, 383, 585, 442, 360, 247]],
+        ["Part (b): get down to one letter", "From part (a), {x=\\frac{18}{y}|x = 18/y}. Put that into {x+y=10|x + y = 10}, then multiply through by {y|y}. Now it's a quadratic.", [128, 546, 352, 646, 448, 292, 0.82]],
+        ["Keep it exact", "\u201cExact\u201d means no rounding, so complete the square. The two answers are the two sides, and the longer one is {5+\\sqrt{7}\\text{ cm}|5 + \u221a7 cm}.", [110, 647, 284, 771, 448, 380, 0.82], [336, 656, 420, 692.5, 186, 398], [494, 657, 556, 720, 344, 399]]
       ] },
-      alevel: { size: [994, 673], blank: "question.png?v=1", steps: [
+      alevel: { from: [994, 673], size: [994, 673], blank: "question.png?v=1", print: [[0, 0, 994, 673]], steps: [
         ["Write everything in powers of 3", "{9=3^2|9 = 3\u00b2}, so {9^x=3^{2x}|9^x = 3^(2x)}. In the same way, {3^{x+2}=3^x\\times 3^2=9(3^x)|3^(x+2) = 9(3^x)}.", [520, 87, 768, 136]],
         ["Spot the hidden quadratic", "{3^{2x}|3^(2x)} is the same as {(3^x)^2|(3^x)\u00b2}. Let {u=3^x|u = 3^x} and it turns into a quadratic you already know how to solve.", [336, 112, 448, 170], [506, 216, 768, 267]],
         ["Factorise", "Which two numbers multiply to {18|18} and add to {-9|\u22129}? They're {-6|\u22126} and {-3|\u22123}, so {u=6|u = 6} or {u=3|u = 3}.", [522, 278, 806, 399.5], [828, 246, 905, 306]],
@@ -253,25 +256,26 @@
       var fig = document.querySelector(".board"), next = fig.querySelector(".board-next"), notes = fig.querySelector(".board-notes"), current = "gcse";
       // {latex|plain text}: the plain text shows until KaTeX has loaded
       function maths(t) { return t.replace(/\{((?:[^{}|]|\{[^{}]*\})+)\|([^{}|]+)\}/g, function (_, tex, plain) { return '<span data-tex="' + tex + '">' + plain + "</span>"; }); }
-      function clip(b, s, open) { return "inset(" + [b[1] / s[1], 1 - (open ? b[2] : b[0]) / s[0], 1 - b[3] / s[1], b[0] / s[0]].map(function (n) { return (n * 100).toFixed(2) + "%"; }).join(" ") + ")"; }
+      // One cut-out of the image, placed on the board in percentages so it scales with the screen
+      function piece(b, p, src, cls) {
+        var w = p[2] - p[0], h = p[3] - p[1], z = p[6] || 1, x = p.length > 4 ? p[4] : p[0], y = p.length > 4 ? p[5] : p[1], el = document.createElement("div");
+        function at(start, whole, part) { return whole === part ? 0 : start / (whole - part) * 100; }
+        el.className = cls;
+        el.style.cssText = "left:" + x / b.size[0] * 100 + "%;top:" + y / b.size[1] * 100 + "%;width:" + w * z / b.size[0] * 100 + "%;height:" + h * z / b.size[1] * 100 + "%;background-size:" + b.from[0] / w * 100 + "% " + b.from[1] / h * 100 + "%;background-position:" + at(p[0], b.from[0], w) + "% " + at(p[1], b.from[1], h) + "%";
+        el.style.backgroundImage = 'url("' + src + '")';
+        b.stack.appendChild(el);
+        return el;
+      }
 
       Object.keys(boards).forEach(function (key) {
-        var b = boards[key], pic = fig.querySelector('.board-pic[data-ex="' + key + '"]'), full = pic.querySelector("img");
-        var stack = document.createElement("div"), src = full.getAttribute("src");
-        stack.className = "stack"; pic.appendChild(stack); stack.appendChild(full);
+        var b = boards[key], pic = fig.querySelector('.board-pic[data-ex="' + key + '"]'), full = pic.querySelector("img"), src = full.getAttribute("src");
+        b.stack = document.createElement("div"); b.stack.className = "stack"; b.stack.style.aspectRatio = b.size.join(" / ");
+        b.stack.setAttribute("role", "img"); b.stack.setAttribute("aria-label", full.alt);
+        pic.replaceChild(b.stack, full);
         b.shown = 1; b.pic = pic; b.ink = []; b.notes = [];
-        if (b.blank) full.src = b.blank;
-        else b.steps.forEach(function (st) { st.slice(2).forEach(function (x) {
-          var h = document.createElement("div"); h.className = "hole";
-          h.style.cssText = "left:" + x[0] / b.size[0] * 100 + "%;top:" + x[1] / b.size[1] * 100 + "%;width:" + (x[2] - x[0]) / b.size[0] * 100 + "%;height:" + (x[3] - x[1]) / b.size[1] * 100 + "%";
-          stack.appendChild(h);
-        }); });
+        b.print.forEach(function (p) { piece(b, p, b.blank || src, "print"); });
         b.steps.forEach(function (st, i) {
-          b.ink.push(st.slice(2).map(function (x) {
-            var im = new Image(); im.className = "ink"; im.alt = ""; im.loading = "lazy"; im.width = b.size[0]; im.height = b.size[1];
-            im.style.clipPath = clip(x, b.size, false); im.src = src; stack.appendChild(im);
-            return { el: im, box: x };
-          }));
+          b.ink.push(st.slice(2).map(function (p) { return piece(b, p, src, "ink"); }));
           var n = document.createElement("div");
           n.innerHTML = "<strong>Step " + (i + 1) + " of " + b.steps.length + ": " + maths(st[0]) + "</strong><p>" + maths(st[1]) + "</p>";
           notes.appendChild(n); b.notes.push(n);
@@ -283,7 +287,7 @@
         Object.keys(boards).forEach(function (key) {
           var b = boards[key], here = key === current;
           b.pic.hidden = !here;
-          b.ink.forEach(function (group, i) { group.forEach(function (g) { g.el.style.clipPath = clip(g.box, b.size, i < b.shown); }); });
+          b.ink.forEach(function (group, i) { group.forEach(function (el) { el.classList.toggle("on", i < b.shown); }); });
           b.notes.forEach(function (n, i) { n.classList.toggle("on", here && i === b.shown - 1); });
         });
         var b = boards[current];
