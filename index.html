@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap">
-  <link rel="stylesheet" href="style.css?v=34">
+  <link rel="stylesheet" href="style.css?v=35">
 </head>
 <body>
 
@@ -274,9 +274,12 @@
         pic.replaceChild(b.stack, full);
         b.shown = 1; b.pic = pic; b.ink = []; b.notes = [];
         b.print.forEach(function (p) { piece(b, p, b.blank || src, "print"); });
-        if (b.split) b.stack.insertAdjacentHTML("beforeend", '<i class="part" style="top:1.5%">(a)</i><i class="rule"></i><i class="part" style="top:64%">(b)</i>');
         b.steps.forEach(function (st, i) {
           b.ink.push(st.slice(2).map(function (p) { return piece(b, p, src, "ink"); }));
+          if (b.split && (i === 0 || i === b.split)) { // handwritten "a)" and "b)" beside the working
+            b.stack.insertAdjacentHTML("beforeend", '<svg class="ink part" viewBox="0 0 30 30" style="top:' + (i ? 64 : 2.1) + '%"><path d="' + (i ? "M6.8 3C6 10 5 17 4.3 25M4.7 20.5C6.5 15.5 10 13.2 13 14.6 16 16 15 21.5 11.5 24 8.8 25.8 5.8 25.8 4.3 24.2M21.4 4.5C25.8 11 25.6 19.5 21.2 28" : "M13.5 12.500C9 12 4.5 17 3 25.5 7 22 11 17 13.8 12.6 13.4 17 13.4 21 14.2 24 14.8 25.6 16 25.8 17.5 25.200M21 4C25.5 10 26 19 22 27.5") + '"/></svg>');
+            b.ink[i].push(b.stack.lastElementChild);
+          }
           var n = document.createElement("div");
           n.innerHTML = "<strong>Step " + (i + 1) + " of " + b.steps.length + (b.split ? ", part " + (i < b.split ? "(a)" : "(b)") : "") + ": " + maths(st[0]) + "</strong><p>" + maths(st[1]) + "</p>";
           notes.appendChild(n); b.notes.push(n);
