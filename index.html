@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap">
-  <link rel="stylesheet" href="style.css?v=31">
+  <link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 
@@ -71,14 +71,17 @@
         relaxed, so you can ask anything, however basic it feels.
       </p>
       <figure class="board">
-        <button type="button" class="board-flip" aria-pressed="false">
-          <span class="board-imgs">
-          <img class="board-q" src="question.png?v=1" alt="Multiple-choice question: what is the sum of the real solutions of 9 to the x, minus 3 to the x plus 2, plus 18, equals 0? Options: A 2, B 3, C log base 3 of 6, D 9, E log base 3 of 18." width="994" height="673" loading="lazy">
-          <img class="board-w" src="whiteboard.png?v=1" alt="Oscar's handwritten working: let u = 3 to the x, so u squared minus 9u plus 18 = 0, giving u = 6 or 3, so x = log base 3 of 6 or 1, and the sum is log base 3 of 18, answer E." width="994" height="673" loading="lazy">
-          </span>
-          <span class="board-hint">Tap to see my working</span>
-        </button>
-        <figcaption>From a lesson: a tricky logs and exponentials question, great practice for A-level. Have a go first, then tap to see the working.</figcaption>
+        <div class="board-tabs" role="group" aria-label="Choose a question">
+          <button type="button" data-ex="gcse" aria-pressed="true">GCSE</button>
+          <button type="button" data-ex="alevel" aria-pressed="false">A-level</button>
+        </div>
+        <div class="board-card">
+          <div class="board-pic" data-ex="gcse"><img src="gcse.webp?v=1" width="618" height="775" loading="lazy" alt="GCSE question with Oscar's handwritten working. A rectangle has a perimeter of 20 cm and diagonals of 8 cm. The area is 18 square centimetres and the longer side is 5 plus root 7 centimetres."></div>
+          <div class="board-pic" data-ex="alevel" hidden><img src="whiteboard.png?v=1" width="994" height="673" loading="lazy" alt="A-level question with Oscar's handwritten working. The solutions of 9 to the x, minus 3 to the x plus 2, plus 18, equals 0 add up to log base 3 of 18."></div>
+          <button type="button" class="board-next">What's the next step?</button>
+          <div class="board-notes" aria-live="polite"></div>
+        </div>
+        <figcaption>My own working. Tap to see each step and why it comes next.</figcaption>
       </figure>
     </section>
 
@@ -227,15 +230,89 @@
       });
     }
 
-    // Tap the question to reveal (or hide) the working
-    var board = document.querySelector(".board-flip");
-    if (board) {
-      board.addEventListener("click", function () {
-        var on = board.classList.toggle("revealed");
-        board.setAttribute("aria-pressed", on ? "true" : "false");
-        board.querySelector(".board-hint").textContent = on ? "Tap to hide the working" : "Tap to see my working";
+    // Worked examples: each box is [left, top, right, bottom] in image pixels
+    var boards = {
+      gcse: { size: [618, 775], steps: [
+        ["Name the sides", "Call the sides {x|x} and {y|y}. The area is {xy|xy}, so that's what we're looking for. We don't need {x|x} and {y|y} separately yet.", [300, 85, 340, 116], [189, 147, 215, 171], [315, 197, 480, 235.5], [480, 197, 520, 240.5]],
+        ["Use the perimeter", "Two of each side add up to 20 cm. Halve everything to keep the numbers small.", [122, 262, 308, 333]],
+        ["Use the diagonal", "The diagonal cuts the rectangle into two right-angled triangles, so Pythagoras gives {x^2+y^2=8^2|x\u00b2 + y\u00b2 = 8\u00b2}.", [366, 235.5, 480, 280], [480, 240.5, 556, 280]],
+        ["Make {xy|xy} appear", "We know {x+y=10|x + y = 10}, so square both sides. That brings in {xy|xy}, which is what we want. The usual slip is forgetting the {2xy|2xy}.", [155, 334, 402, 381]],
+        ["Subtract to get the area", "Take {x^2+y^2=64|x\u00b2 + y\u00b2 = 64} away from the last line and {2xy=36|2xy = 36} is left. Halve it, and the area is {18\\text{ cm}^2|18 cm\u00b2}.", [436, 290, 608, 381], [352, 398, 398, 435], [510, 383, 585, 442]],
+        ["Part (b): get down to one letter", "From part (a), {x=\\frac{18}{y}|x = 18/y}. Put that into {x+y=10|x + y = 10}, then multiply through by {y|y}. Now it's a quadratic.", [128, 546, 352, 646]],
+        ["Keep it exact", "\u201cExact\u201d means no rounding, so complete the square. The two answers are the two sides, and the longer one is {5+\\sqrt{7}\\text{ cm}|5 + \u221a7 cm}.", [110, 647, 284, 771], [336, 656, 420, 693], [494, 657, 556, 720]]
+      ] },
+      alevel: { size: [994, 673], blank: "question.png?v=1", steps: [
+        ["Write everything in powers of 3", "{9=3^2|9 = 3\u00b2}, so {9^x=3^{2x}|9^x = 3^(2x)}. In the same way, {3^{x+2}=3^x\\times 3^2=9(3^x)|3^(x+2) = 9(3^x)}.", [520, 87, 768, 136]],
+        ["Spot the hidden quadratic", "{3^{2x}|3^(2x)} is the same as {(3^x)^2|(3^x)\u00b2}. Let {u=3^x|u = 3^x} and it turns into a quadratic you already know how to solve.", [336, 112, 448, 170], [506, 216, 768, 267]],
+        ["Factorise", "Which two numbers multiply to {18|18} and add to {-9|\u22129}? They're {-6|\u22126} and {-3|\u22123}, so {u=6|u = 6} or {u=3|u = 3}.", [522, 278, 806, 399.5], [828, 246, 905, 306]],
+        ["Go back to {x|x}", "The question asks about {x|x}, so don't stop at {u|u}. Use a log to undo the power of 3.", [474, 399.5, 828, 538]],
+        ["Add the solutions", "Write {1|1} as {\\log_3 3|log\u2083 3}. Adding logs multiplies what's inside, so {\\log_3 3+\\log_3 6=\\log_3 18|log\u2083 3 + log\u2083 6 = log\u2083 18}. That's answer E.", [466, 560, 835, 657], [872, 560, 935, 614], [66, 332, 116, 400], [243, 306, 326, 382]]
+      ] }
+    };
+    (function () {
+      var fig = document.querySelector(".board"), next = fig.querySelector(".board-next"), notes = fig.querySelector(".board-notes"), current = "gcse";
+      // {latex|plain text}: the plain text shows until KaTeX has loaded
+      function maths(t) { return t.replace(/\{((?:[^{}|]|\{[^{}]*\})+)\|([^{}|]+)\}/g, function (_, tex, plain) { return '<span data-tex="' + tex + '">' + plain + "</span>"; }); }
+      function clip(b, s, open) { return "inset(" + [b[1] / s[1], 1 - (open ? b[2] : b[0]) / s[0], 1 - b[3] / s[1], b[0] / s[0]].map(function (n) { return (n * 100).toFixed(2) + "%"; }).join(" ") + ")"; }
+
+      Object.keys(boards).forEach(function (key) {
+        var b = boards[key], pic = fig.querySelector('.board-pic[data-ex="' + key + '"]'), full = pic.querySelector("img");
+        var stack = document.createElement("div"), src = full.getAttribute("src");
+        stack.className = "stack"; pic.appendChild(stack); stack.appendChild(full);
+        b.shown = 1; b.pic = pic; b.ink = []; b.notes = [];
+        if (b.blank) full.src = b.blank;
+        else b.steps.forEach(function (st) { st.slice(2).forEach(function (x) {
+          var h = document.createElement("div"); h.className = "hole";
+          h.style.cssText = "left:" + x[0] / b.size[0] * 100 + "%;top:" + x[1] / b.size[1] * 100 + "%;width:" + (x[2] - x[0]) / b.size[0] * 100 + "%;height:" + (x[3] - x[1]) / b.size[1] * 100 + "%";
+          stack.appendChild(h);
+        }); });
+        b.steps.forEach(function (st, i) {
+          b.ink.push(st.slice(2).map(function (x) {
+            var im = new Image(); im.className = "ink"; im.alt = ""; im.loading = "lazy"; im.width = b.size[0]; im.height = b.size[1];
+            im.style.clipPath = clip(x, b.size, false); im.src = src; stack.appendChild(im);
+            return { el: im, box: x };
+          }));
+          var n = document.createElement("div");
+          n.innerHTML = "<strong>Step " + (i + 1) + " of " + b.steps.length + ": " + maths(st[0]) + "</strong><p>" + maths(st[1]) + "</p>";
+          notes.appendChild(n); b.notes.push(n);
+        });
+        pic.addEventListener("click", step);
       });
-    }
+
+      function draw() {
+        Object.keys(boards).forEach(function (key) {
+          var b = boards[key], here = key === current;
+          b.pic.hidden = !here;
+          b.ink.forEach(function (group, i) { group.forEach(function (g) { g.el.style.clipPath = clip(g.box, b.size, i < b.shown); }); });
+          b.notes.forEach(function (n, i) { n.classList.toggle("on", here && i === b.shown - 1); });
+        });
+        var b = boards[current];
+        next.textContent = b.shown === b.steps.length ? "Start again" : "What's the next step?";
+      }
+      function step() { var b = boards[current]; b.shown = b.shown === b.steps.length ? 1 : b.shown + 1; draw(); }
+      next.addEventListener("click", step);
+      fig.querySelectorAll(".board-tabs button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          current = btn.dataset.ex;
+          fig.querySelectorAll(".board-tabs button").forEach(function (o) { o.setAttribute("aria-pressed", o === btn ? "true" : "false"); });
+          draw();
+        });
+      });
+      draw();
+
+      // Load the maths typesetting only when someone scrolls near the example
+      function typeset() {
+        var base = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min", l = document.createElement("link"), s = document.createElement("script");
+        l.rel = "stylesheet"; l.href = base + ".css"; l.integrity = "sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"; l.crossOrigin = "anonymous";
+        l.onload = function () { s.src = base + ".js"; s.integrity = "sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg"; s.crossOrigin = "anonymous"; document.head.appendChild(s); };
+        s.onload = function () { fig.querySelectorAll("[data-tex]").forEach(function (e) { katex.render(e.dataset.tex, e, { throwOnError: false }); }); };
+        document.head.appendChild(l);
+      }
+      if ("IntersectionObserver" in window) {
+        var near = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { near.disconnect(); typeset(); } }, { rootMargin: "800px" });
+        near.observe(fig);
+      } else typeset();
+    })();
 
     // Soft shadow on the top bar once the page is scrolled
     var navBar = document.querySelector("nav");
